@@ -1,0 +1,482 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Price Tracker</title>
+  <style>
+    :root {
+      --primary-green: #22c55e;
+      --light-green: #f0fdf4;
+      --dark-green: #166534;
+      --white: #ffffff;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      font-family: 'Inter', 'Poppins', system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: var(--white);
+      color: var(--gray-800);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background-color: var(--primary-green);
+      color: var(--white);
+      padding: 20px 0;
+      box-shadow: var(--shadow);
+    }
+
+    .header .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .status {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-green) 0%, var(--dark-green) 100%);
+      color: var(--white);
+      padding: 80px 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: url('https://source.unsplash.com/1200x400/?vegetables,grocery');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.3;
+      z-index: 1;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--white);
+      color: var(--primary-green);
+      padding: 12px 30px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover {
+      background-color: var(--gray-100);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Categories */
+    .categories {
+      padding: 60px 0;
+      background-color: var(--gray-100);
+    }
+
+    .categories h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: var(--gray-800);
+    }
+
+    .category-grid {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .category-card {
+      background-color: var(--white);
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      min-width: 150px;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .category-icon {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .category-card h3 {
+      font-size: 1.2rem;
+      margin: 0;
+      color: var(--gray-800);
+    }
+
+    /* Products */
+    .products {
+      padding: 60px 0;
+      background-color: var(--white);
+    }
+
+    .products h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: var(--gray-800);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .product-image {
+      height: 200px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--gray-800);
+    }
+
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--primary-green);
+      margin-bottom: 10px;
+    }
+
+    .product-meta {
+      font-size: 0.9rem;
+      color: var(--gray-600);
+    }
+
+    .product-meta span {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    /* Loading */
+    .loading {
+      text-align: center;
+      padding: 40px;
+      color: var(--gray-600);
+    }
+
+    .skeleton {
+      background-color: var(--gray-200);
+      border-radius: 8px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    .skeleton-image {
+      height: 200px;
+      margin-bottom: 20px;
+    }
+
+    .skeleton-line {
+      height: 16px;
+      margin-bottom: 10px;
+    }
+
+    .skeleton-line.short {
+      width: 60%;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    /* Error */
+    .error {
+      text-align: center;
+      padding: 40px;
+      color: #dc2626;
+      background-color: #fef2f2;
+      border-radius: 8px;
+      margin: 20px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .category-grid {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="logo">🛒 Daily Price Tracker</div>
+      <div class="status" id="refreshStatus">Auto-refresh every 5 mins</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Daily Price Tracker</h1>
+        <p>Fresh grocery price updates</p>
+        <button class="btn" onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})">View Products</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="categories">
+    <div class="container">
+      <h2>Shop by Category</h2>
+      <div class="category-grid">
+        <div class="category-card">
+          <div class="category-icon">🥛</div>
+          <h3>Dairy</h3>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">🛒</div>
+          <h3>Grocery</h3>
+        </div>
+        <div class="category-card">
+          <div class="category-icon">🏠</div>
+          <h3>Household</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="products-section" class="products">
+    <div class="container">
+      <h2>Our Products</h2>
+      <div id="products" class="product-grid"></div>
+    </div>
+  </section>
+
+  <script>
+    const apiUrl = 'https://opensheet.elk.sh/1tigvtje6_El0UY2b573CqVi4nqTa8RBKc-hmZ5EOxX4/Sheet1';
+    const productsEl = document.getElementById('products');
+    const statusEl = document.getElementById('refreshStatus');
+    let refreshTimer = null;
+
+    function formatDate(value) {
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) {
+        return value || 'Unknown';
+      }
+      return date.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+    function showLoading() {
+      productsEl.innerHTML = `
+        <div class="loading">
+          ${Array.from({ length: 6 }).map(() => `
+            <div class="skeleton">
+              <div class="skeleton-image"></div>
+              <div class="skeleton-line"></div>
+              <div class="skeleton-line short"></div>
+              <div class="skeleton-line"></div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function showError(message) {
+      productsEl.innerHTML = `
+        <div class="error">
+          <strong>Unable to load products</strong>
+          <p>${message}</p>
+        </div>
+      `;
+    }
+
+    function createCard(item) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      const imageWrapper = document.createElement('div');
+      imageWrapper.className = 'product-image';
+      const image = document.createElement('img');
+      const imageName = item.image || item.Image;
+      image.src = imageName ? `images/${imageName}` : 'https://via.placeholder.com/150';
+      image.alt = item.product || item.Product || 'Product image';
+      image.onerror = () => { image.src = 'https://via.placeholder.com/150'; };
+      imageWrapper.appendChild(image);
+      card.appendChild(imageWrapper);
+
+      const info = document.createElement('div');
+      info.className = 'product-info';
+
+      const title = document.createElement('h3');
+      title.className = 'product-name';
+      title.textContent = item.product || item.Product || 'Unnamed product';
+      info.appendChild(title);
+
+      const price = document.createElement('div');
+      price.className = 'product-price';
+      price.textContent = item.Price ? `₹${item.Price}` : '₹0';
+      info.appendChild(price);
+
+      const meta = document.createElement('div');
+      meta.className = 'product-meta';
+
+      const category = document.createElement('span');
+      category.textContent = `Category: ${item.category || item.Category || 'Unknown'}`;
+      meta.appendChild(category);
+
+      const updated = document.createElement('span');
+      updated.textContent = `Updated: ${formatDate(item.updated || item.Updated || item.date || item['last updated'] || 'Unknown')}`;
+      meta.appendChild(updated);
+
+      info.appendChild(meta);
+      card.appendChild(info);
+      return card;
+    }
+
+    async function loadProducts() {
+      showLoading();
+
+      try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+          throw new Error(`API returned ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data) || data.length === 0) {
+          showError('No products found in the sheet.');
+          return;
+        }
+
+        productsEl.innerHTML = '';
+        data.forEach(item => productsEl.appendChild(createCard(item)));
+      } catch (error) {
+        console.error(error);
+        showError('Unable to load data. Please try again later.');
+      }
+    }
+
+    function startAutoRefresh() {
+      if (refreshTimer) {
+        clearInterval(refreshTimer);
+      }
+      refreshTimer = setInterval(loadProducts, 300000);
+    }
+
+    loadProducts();
+    startAutoRefresh();
+  </script>
+</body>
+</html>
+
